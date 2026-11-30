@@ -34,7 +34,7 @@ const App = () => {
 return null;
 };
 AppRegistry.registerComponent('썸톡', () => HeadlessCheck);
-export default function FirstScreen() {  //index.js 파일인데 함수이름을 FirstScreen으로 바꿔놨음.
+export default function FirstScreen() {  
   const [showMain, setShowMain] = useState(false); // 기존 화면 렌더링 여부
   const navigation = useNavigation();
   
