@@ -36,7 +36,6 @@ import ImageViewer from 'react-native-image-zoom-viewer';
 
 export default function MeetingViewScreen() {
   const [activeTab, setActiveTab] = useState('home');
-  //const API_URL = Constants.expoConfig.extra.API_URL // API 엔드포인트
   const API_URL = Constants.expoConfig.extra.API_URL;
   //const API_URL = "http://192.168.0.2:5000";
   const [meetingId, setMeetingId] = useState(null);
@@ -101,7 +100,6 @@ const [candyCount, setCandyCount] = useState(0); // 임시값
   useEffect(() => {
     if (route.params?.meetingId) {
       setMeetingId(route.params.meetingId);
-      //console.log(route.params.meetingId);
     }
   }, [route.params?.meetingId]);
 
