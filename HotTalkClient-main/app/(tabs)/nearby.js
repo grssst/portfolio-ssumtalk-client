@@ -40,7 +40,6 @@ const UserItem = React.memo(({
       return null;
     }
   };
-  //console.log(item.userListLatitude);
   // 사용자 데이터가 없을 경우 기본값을 설정합니다.
   const user = item || {
     nickname: '탈퇴한 사용자',
@@ -152,11 +151,6 @@ const timeAgo = (timestamp) => {
   // 시간 차 계산 (일 단위)
   const diffInDays = Math.floor((now - date) / (1000 * 60 * 60 * 24));
 
-  // 3일이 넘는 경우 빈 문자열 반환
-  //if (diffInDays > 5) {
-  //  return '';
-  //}
-
   // 1분 미만일 경우 초 단위로 반환
   if (diffInSeconds < 0) {
     return `${diffInSeconds}1초전`;
@@ -233,8 +227,6 @@ export default function NearbyScreen() {
     if (location.latitude === null || location.longitude === null) {
       return null;
     }
-    //console.log(location.latitude);
-    //console.log(dataLatitude);
     const R = 6371; // 지구 반지름 (단위: km)
     const toRad = (value) => (value * Math.PI) / 180; // 도(degree)를 라디안(radian)으로 변환
   
@@ -349,7 +341,6 @@ const fetchUsers = async (filters) => {
         'Authorization': `Bearer ${token}`,
       },
     });
-    //console.log(response);
     if (response.ok) {
       setLoading(false);
       const data = await response.json();
