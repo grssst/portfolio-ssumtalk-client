@@ -17,8 +17,7 @@ const { width, height } = Dimensions.get('window');
 export default function LoginScreen() {
   const navigation = useNavigation();
   const [userInfo, setUserInfo] = useState(null);
-  //const API_URL = Constants.expoConfig.extra.API_URL;
-  const API_URL = Constants.expoConfig.extra.API_URL;        //빌드만 하고 다시 위에껄로 바꿔야됨
+  const API_URL = Constants.expoConfig.extra.API_URL;     
   //const API_URL = "192.168.0.2:5000";
   const WEB_CLIENT_ID = Constants.expoConfig.extra.WEB_CLIENT_ID;  //안드로이드에서만 구글 로그인할거라 필요없음
   const ANDROID_CLIENT_ID = Constants.expoConfig.extra.ANDROID_CLIENT_ID;
@@ -115,10 +114,6 @@ export default function LoginScreen() {
         const hasProfile = url.searchParams.get("hasProfile") === "true";
         const userId = url.searchParams.get("userId");
 
-        //console.log("JWT 토큰:", token);
-        //console.log("externalUserId:", externalUserId);
-        //console.log("hasProfile:", hasProfile);
-        //console.log("userId:", userId);
 
         // 1. FCM 토큰 가져오기
         const fcmToken = await getToken(messagingInstance);
@@ -153,14 +148,12 @@ export default function LoginScreen() {
         subscribeToUserTopics(userId);
         
         if (hasProfile) {
-          console.log("여기까지1");
           // 1. 기존의 모든 토큰 삭제
           const a = await EncryptedStorage.getItem('userToken');
           if(a){
             await EncryptedStorage.removeItem('userToken');
           }
           //await EncryptedStorage.removeItem('userToken');
-          console.log("여기까지3");
           EncryptedStorage.setItem('userToken', token);
           
           navigation.reset({
