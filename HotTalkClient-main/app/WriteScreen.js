@@ -29,14 +29,6 @@ export default function WriteScreen() {
     }
   };
   
-  /*useEffect(()=> {
-    for(let i=0; i<200; i++){
-      console.log(i);
-      setContent(i);
-      handleSubmit();
-    }
-    
-  }, [content]);*/
 
   const handleContentChange = (text) => {
     const lines = text.split('\n');
