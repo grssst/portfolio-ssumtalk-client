@@ -66,17 +66,6 @@ export default function TabsLayout() {
           borderColor: '#ddd',
           backgroundColor: '#fff',
         },
-        //headerLeft: () => (
-         // <Image
-         //   source={require('../../assets/images/appLogo.png')} // 로고 이미지 경로
-         //   style={{
-          //     width: Platform.OS === 'android' ? 50 : height * 0.058, 
-         //      height: Platform.OS === 'android' ? 50 : height * 0.058, 
-         //      marginLeft: Platform.OS === 'android' ? 10 : 10, 
-         //      marginBottom: Platform.OS === 'android' ? 0 : height * 0.005,
-        //      }}
-        //  />
-       // ),
         headerRight: () => (
           <View style={{ flexDirection: 'row', alignItems: 'center', marginRight: 10 }}>
             <TouchableOpacity onPress={() => navigation.navigate('CashScreen')}>
