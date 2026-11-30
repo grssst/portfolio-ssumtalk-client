@@ -395,8 +395,6 @@ export default function HomeScreen() {
         const data = await response.json();
         setRemainingCandy(data.candy);
       } else if(response.status === 401){
-        //Alert.alert("다시 로그인 해주세요.");
-        //navigation.navigate("LoginScreen"); // 로그인 화면으로 이동
         return;
       }  else {
         const errorData = await response.json();
@@ -479,8 +477,6 @@ useEffect(() => {
 
 
 
-
-  // 게시글 불러오기
   // 게시글 불러오기
   const fetchPosts = async (filters) => {
     //console.log("게시글 호출됨. 필터:", filters);
@@ -882,9 +878,6 @@ useEffect(() => {
     const token = await EncryptedStorage.getItem('userToken');
 
     if (storedToken !== currentToken) {
-      //console.log('FCM 토큰이 변경되었습니다.');
-      //console.log('stored:', storedToken);
-      //console.log('current', currentToken);
       // 갱신된 토큰 서버로 동기화
       await sendFcmTokenToServer(token, currentToken);
   
@@ -1007,9 +1000,6 @@ useEffect(() => {
         return;
       }
   
-      //console.log("수신자 ID: ", selectedRecipient.userId);
-      //console.log("메시지 내용: ", messageContent);
-      //console.log("발신자 토큰: ", token);
   
       const sendMessageData = {
         recipientId: selectedRecipient.userId, // 상대방 ID
