@@ -101,10 +101,6 @@ const handleSendMessage = async (nickname, meetingId) => {
         navigation.navigate("LoginScreen"); // 로그인 화면으로 이동
         return;
       }
-      //console.log(selectedRecipient);
-      //console.log("수신자 ID: ", selectedRecipient.id);
-      //console.log("메시지 내용: ", messageContent);
-      //console.log("발신자 토큰: ", token);
       console.log(meetingId);
       const sendMessageData = {
         recipientId: meetingId, // ID
