@@ -181,7 +181,6 @@ const subscribeToUserTopics = async (userId) => {
   }
 };
 
-  console.log("드가자");
   useEffect(() => {
 
     const checkToken = async () => {
