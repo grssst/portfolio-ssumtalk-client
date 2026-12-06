@@ -1,3 +1,4 @@
+import {chatHeaders} from '../src/chatAuth';
 import {createRecovery, mergeMessages} from '../src/chatRecovery';
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { View, Text, FlatList, TextInput, TouchableOpacity, StyleSheet, KeyboardAvoidingView, Platform, Image, SafeAreaView, Alert, ActivityIndicator, AppState, Modal, Pressable } from 'react-native';
@@ -728,7 +729,10 @@ const getEffectiveRoomId = (roomId) => {
     // 소켓이 살아 있어도 서버 사이의 이벤트가 누락될 수 있어 주기적으로 대조
     const timer = setInterval(sync, 30000);
     const client = new Client({
-      webSocketFactory: () => new SockJS(`${API_URL}/ws?roomId=${effectiveRoomId}&userId=${myUserId}`),
+      webSocketFactory: () => new SockJS(`${API_URL}/ws`),
+      beforeConnect: async () => {
+        client.connectHeaders = await chatHeaders(EncryptedStorage, effectiveRoomId);
+      },
       debug: (str) => {
         //console.log('STOMP Debug:', str);
       },

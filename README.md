@@ -14,7 +14,7 @@
 
 | 문제 | 앱에서 바꾼 동작 | 코드 |
 |---|---|---|
-| 구매 계정 확인 | 서버에서 받은 계정 식별자를 Android·iOS 구매 요청에 전달합니다. 서버는 스토어가 반환한 값이 있으면 로그인 계정과 대조합니다. | [결제 화면](HotTalkClient-main/app/CashScreen.js) |
+| 구매 계정 확인 | 서버에서 받은 계정 식별자를 Android·iOS 구매 요청에 전달합니다. 서버는 구매 계정이 없거나 일치하지 않으면 자동 지급을 거부합니다. | [결제 화면](HotTalkClient-main/app/CashScreen.js) |
 | 실시간 채팅 누락 | 방 접속 시와 30초마다 저장 내역을 대조합니다. 직전 확인 지점까지 페이지를 읽고 저장 키로 중복을 제거합니다. | [병합 로직](HotTalkClient-main/src/chatRecovery.js) |
 | 동일 거리 회원 누락 | 다음 페이지 요청에 마지막 회원 ID를 포함해 서버가 같은 거리 안에서도 순서를 구분하도록 했습니다. | [주변 회원 화면](HotTalkClient-main/app/%28tabs%29/nearby.js) |
 
@@ -25,7 +25,7 @@
 Node.js 20 이상에서 저장소 루트를 기준으로 실행합니다. 외부 서비스 연결이나 앱 빌드 없이 실행할 수 있습니다.
 
 ```bash
-node --test HotTalkClient-main/scripts/chatRecovery.test.cjs
+node --test HotTalkClient-main/scripts/chatRecovery.test.cjs HotTalkClient-main/scripts/chatAuth.test.cjs
 ```
 
 - 여러 페이지의 누락분과 실시간 수신분을 합쳤을 때 중복과 순서 확인
@@ -36,3 +36,7 @@ node --test HotTalkClient-main/scripts/chatRecovery.test.cjs
 ## 실행 범위
 
 서비스는 종료됐습니다. 공개 코드는 포트폴리오 검토와 로직 재현을 위한 소스입니다. 앱 프로젝트는 `HotTalkClient-main`에 있습니다. 전체 앱 실행에는 별도 API 서버, Expo 설정, 플랫폼별 OAuth 및 Firebase 등록과 서명 설정이 필요합니다. 로컬 설정은 [app.json](HotTalkClient-main/app.json)의 `extra`를 기준으로 구성합니다. 서버용 비밀 키는 앱에 넣지 않습니다.
+
+## 채팅 연결 권한
+
+연결과 재연결 직전에 저장소에서 토큰을 읽어 STOMP CONNECT 헤더에 보냅니다. 서버는 토큰으로 발신자를 정하고 방 참여 여부를 확인합니다. 새 서버와 함께 적용해야 합니다. 로컬 테스트는 헤더 생성과 메시지 병합을 검증하며 실제 단말 연결은 포함하지 않습니다.

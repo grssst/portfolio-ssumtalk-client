@@ -1,3 +1,4 @@
+import {chatHeaders} from '../../src/chatAuth';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { View, Text, StyleSheet, FlatList, Image, TouchableOpacity, ActivityIndicator, Dimensions, Platform, Alert, AppState } from 'react-native';
 import { formatDistanceToNow, formatDistance } from 'date-fns';
@@ -117,7 +118,10 @@ export default function MessagesScreen() {
     if (!chatRooms || chatRooms.length === 0 || !myUserId) return;
   
     const client = new Client({
-      webSocketFactory: () => new SockJS(`${API_URL}/ws?userId=${myUserId}`),
+      webSocketFactory: () => new SockJS(`${API_URL}/ws`),
+      beforeConnect: async () => {
+        client.connectHeaders = await chatHeaders(EncryptedStorage);
+      },
       debug: (str) => {
         //console.log('STOMP Debug:', str);
       },
