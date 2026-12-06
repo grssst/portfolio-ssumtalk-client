@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "썸톡",
+    "slug": "*********",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "********",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/images/splash.png",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "******"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png"
+      },
+      "package": "*********"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "react-native-iap"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "API_URL": "http://localhost:8080",
+      "WEB_CLIENT_ID": "",
+      "ANDROID_CLIENT_ID": "",
+      "FIREBASE_WEB_CLIENT_ID": "",
+      "router": {
+        "origin": false
+      },
+      "CDN_URL": ""
+    }
+  }
+}

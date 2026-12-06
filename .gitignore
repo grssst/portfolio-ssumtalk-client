@@ -1,0 +1,15 @@
+
+# 로컬 설정 및 인증 파일
+.env*
+*.pem
+*.p8
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+**/credentials/
+**/google-services.json
+**/GoogleService-Info.plist
+**/*service-account*.json
+**/application-local.*
+*.zip
